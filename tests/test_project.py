@@ -1,26 +1,16 @@
 
+
+
+
 import sys
 from pathlib import Path
 
-# Find the folder containing train.py
-PROJECT_ROOT = next(
-    (
-        folder
-        for folder in Path(__file__).resolve().parents
-        if (folder / "train.py").is_file()
-    ),
-    None
-)
-
-if PROJECT_ROOT is None:
-    raise FileNotFoundError(
-        "train.py not found. Check the project folder structure."
-    )
-
-# Add project folder to Python path
-sys.path.insert(0, str(PROJECT_ROOT))
-
 import pandas as pd
+
+# Locate the project folder containing train.py
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+sys.path.insert(0, str(PROJECT_ROOT))
 
 from train import (
     FEATURES,
@@ -59,14 +49,15 @@ def test_preprocessing_splits_data():
 
     X_train, X_test, y_train, y_test = preprocess_data(df)
 
-    # Check train and test data sizes
     assert len(X_train) + len(X_test) == len(df)
 
-    # Check feature columns
     assert list(X_train.columns) == FEATURES
 
-    # Check all crop classes are present
     assert set(y_train.unique()) == set(crops)
+
+    assert len(X_train) == 56
+
+    assert len(X_test) == 14
 
 
 def test_metrics_are_valid():
@@ -76,7 +67,6 @@ def test_metrics_are_valid():
         ["rice", "maize", "maize", "maize"]
     )
 
-    # Check evaluation metrics
     for key in [
         "accuracy",
         "macro_precision",
@@ -85,5 +75,3 @@ def test_metrics_are_valid():
     ]:
 
         assert 0 <= metrics[key] <= 1
-
-
