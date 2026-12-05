@@ -1,0 +1,17 @@
+{
+    "results": {
+        "RandomForest": {
+            "accuracy": 1.0,
+            "macro_precision": 1.0,
+            "macro_recall": 1.0,
+            "macro_f1": 1.0
+        },
+        "LogisticRegression": {
+            "accuracy": 0.9166666666666666,
+            "macro_precision": 0.9212192569335426,
+            "macro_recall": 0.9133403361344538,
+            "macro_f1": 0.913662212009684
+        }
+    },
+    "best_model": "RandomForest"
+}

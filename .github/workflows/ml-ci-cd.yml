@@ -1,0 +1,37 @@
+name: Crop Recommendation ML CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  validate-test-train:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Code validation
+        run: |
+          python -m py_compile train.py pipeline.py api.py
+
+      - name: Run unit tests
+        run: |
+          pytest -q
+
+      - name: Train and validate model performance
+        run: |
+          python train.py --no-mlflow
+          python -c "import json; d=json.load(open('models/metrics.json')); print(d); assert d['results'][d['best_model']]['macro_f1'] >= 0.70"
